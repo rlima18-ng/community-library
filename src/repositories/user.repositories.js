@@ -23,7 +23,9 @@ function createUserRepository(newUser){
                 if (err){
                     reject(err)
                 } else {
-                    resolve({message: 'Usuário criado com sucesso!'})
+                    // Retorna o usuário criado com o ID gerado pelo banco
+                    // e todas as propriedades do objeto newUser.
+                    resolve({id: this.lastID, ...newUser})
                 }
             }
         )
@@ -31,5 +33,5 @@ function createUserRepository(newUser){
 };
 
 export default {
-    creteUserRepository
+    createUserRepository
 }
