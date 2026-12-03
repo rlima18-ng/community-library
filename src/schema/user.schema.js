@@ -1,0 +1,13 @@
+import {z} from 'zod'
+
+const userSchema = z.object({
+    username: z.string().min(3, 'Username is Required'),
+    email: z.string().email('Invalid email'),
+    password: z.string().min(6),
+    avatar: z.string().url('Invalid URL').optional()
+})
+
+const userIdSchema = z.object({
+    id: z.number().int().positive("User ID must be a positive integer")
+})
+export {userSchema, userIdSchema}
